@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Electric | Soluciones Eléctricas e Integrales</title>
+  <style>
+    :root{
+      --azul:#061326;
+      --azul2:#0b1f3a;
+      --azul3:#123b70;
+      --amarillo:#ffc400;
+      --blanco:#ffffff;
+      --gris:#f4f6f9;
+      --texto:#111827;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(--texto)}
+    a{text-decoration:none;color:inherit}
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      background:linear-gradient(90deg,#030b17,#071a35);
+      color:white;border-bottom:1px solid rgba(255,255,255,.12)
+    }
+    .nav{
+      max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;
+      padding:14px 22px;gap:18px
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900}
+    .logo{
+      width:54px;height:54px;border-radius:50%;background:var(--amarillo);
+      display:grid;place-items:center;color:#061326;font-size:32px;box-shadow:0 0 20px rgba(255,196,0,.35)
+    }
+    .brand-title{line-height:.9;font-size:26px}
+    .brand-title span{display:block;color:var(--amarillo)}
+    .brand small{display:block;font-size:9px;letter-spacing:1px;color:#dbeafe;margin-top:5px}
+    .links{display:flex;gap:26px;font-size:13px;font-weight:800}
+    .phone{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;color:white}
+    .hero{
+      min-height:620px;color:white;position:relative;overflow:hidden;
+      background:
+      linear-gradient(90deg,rgba(3,11,23,.95) 0%,rgba(5,18,38,.82) 43%,rgba(5,18,38,.35) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1500' height='800'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%2307172e'/%3E%3Cstop offset='.45' stop-color='%230d3d76'/%3E%3Cstop offset='1' stop-color='%23040b16'/%3E%3C/linearGradient%3E%3Cfilter id='blur'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='1500' height='800' fill='url(%23g)'/%3E%3Cg opacity='.35'%3E%3Crect x='0' y='0' width='1500' height='800' fill='%23000'/%3E%3C/g%3E%3Cg opacity='.18' fill='%23fff'%3E%3Crect x='860' y='70' width='270' height='560' rx='12'/%3E%3Crect x='920' y='130' width='145' height='40' rx='5'/%3E%3Crect x='920' y='205' width='145' height='40' rx='5'/%3E%3Crect x='920' y='280' width='145' height='40' rx='5'/%3E%3Crect x='920' y='355' width='145' height='40' rx='5'/%3E%3Crect x='920' y='430' width='145' height='40' rx='5'/%3E%3C/g%3E%3Cg stroke='%23ffc400' stroke-width='5' fill='none' opacity='.7'%3E%3Cpath d='M980 180 C1080 110 1160 220 1280 130'/%3E%3Cpath d='M980 260 C1100 200 1170 300 1300 240'/%3E%3Cpath d='M980 345 C1100 300 1170 395 1300 330'/%3E%3Cpath d='M960 540 H1055 L1090 470 L1135 615 L1188 525 H1320'/%3E%3C/g%3E%3Cg opacity='.28'%3E%3Cpath d='M0 590 H240 L295 505 L355 655 L455 420 L535 590 H1500' stroke='%23ffc400' stroke-width='4' fill='none'/%3E%3Ccircle cx='1220' cy='360' r='190' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.85'%3E%3Ccircle cx='1180' cy='205' r='72'/%3E%3Crect x='1130' y='265' width='155' height='230' rx='38'/%3E%3C/g%3E%3Cg fill='%23061326'%3E%3Ccircle cx='1160' cy='200' r='8'/%3E%3Cpath d='M1110 190 Q1185 135 1260 190 L1240 148 Q1180 105 1125 148 Z' fill='%23e5e7eb'/%3E%3C/g%3E%3Cg fill='%23ffc400' opacity='.8'%3E%3Cpath d='M1365 80 L1490 10 L1440 150 Z'/%3E%3Cpath d='M1285 710 L1500 620 L1425 800 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:cover;background-position:center
+    }
+    .hero-inner{max-width:1220px;margin:auto;padding:120px 22px 80px}
+    .hero h1{font-size:clamp(42px,6vw,76px);line-height:.95;font-weight:950;max-width:650px;text-transform:uppercase}
+    .hero h1 span{color:var(--amarillo);display:block}
+    .hero p{font-size:20px;line-height:1.55;max-width:560px;margin:24px 0 26px;color:#eef6ff}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:6px;background:var(--amarillo);color:#061326;font-weight:900;text-transform:uppercase;font-size:13px;margin-right:10px}
+    .btn.outline{background:transparent;color:white;border:1px solid rgba(255,255,255,.75)}
+    section{max-width:1220px;margin:auto;padding:58px 22px}
+    h2{text-align:center;font-size:34px;color:#071326;text-transform:uppercase;margin-bottom:10px}
+    .line{width:70px;height:4px;background:var(--amarillo);margin:0 auto 32px;border-radius:8px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .service{background:white;border-radius:8px;overflow:hidden;box-shadow:0 8px 26px rgba(8,20,40,.13);border:1px solid #e5e7eb;text-align:center}
+    .photo{height:145px;background-size:cover;background-position:center;position:relative}
+    .photo.p1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='260'%3E%3Crect width='500' height='260' fill='%23dce5ef'/%3E%3Cg fill='%23f8fafc'%3E%3Crect x='30' y='25' width='120' height='200' rx='8'/%3E%3Crect x='175' y='25' width='120' height='200' rx='8'/%3E%3Crect x='320' y='25' width='120' height='200' rx='8'/%3E%3C/g%3E%3Cg stroke='%230b1f3a' stroke-width='4'%3E%3Cpath d='M55 65 H125 M55 105 H125 M55 145 H125 M200 65 H270 M200 105 H270 M200 145 H270 M345 65 H415 M345 105 H415 M345 145 H415'/%3E%3C/g%3E%3Cg stroke='%23ffc400' stroke-width='4'%3E%3Cpath d='M80 70 C140 120 70 160 130 210 M225 70 C285 120 215 160 275 210 M370 70 C430 120 360 160 420 210'/%3E%3C/g%3E%3C/svg%3E")}
+    .photo.p2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='260'%3E%3Crect width='500' height='260' fill='%230b1f3a'/%3E%3Crect x='80' y='35' width='220' height='185' rx='10' fill='%23e5e7eb'/%3E%3Crect x='110' y='65' width='160' height='35' fill='%23123b70'/%3E%3Crect x='110' y='125' width='160' height='35' fill='%23123b70'/%3E%3Cg fill='%23ffc400'%3E%3Ccircle cx='340' cy='120' r='55'/%3E%3Cpath d='M340 76 L314 133 H340 L326 166 L378 110 H350 L367 76 Z' fill='%230b1f3a'/%3E%3C/g%3E%3C/svg%3E")}
+    .photo.p3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='260'%3E%3Crect width='500' height='260' fill='%23dbeafe'/%3E%3Cg fill='%231e62ad'%3E%3Ccircle cx='145' cy='150' r='55'/%3E%3Ccircle cx='265' cy='150' r='55'/%3E%3Crect x='90' y='135' width='230' height='45' rx='15'/%3E%3C/g%3E%3Cg stroke='%230b1f3a' stroke-width='18' fill='none'%3E%3Cpath d='M40 80 H450 V145'/%3E%3Cpath d='M210 80 V30 H390'/%3E%3C/g%3E%3Cg fill='%23ffc400'%3E%3Ccircle cx='405' cy='145' r='28'/%3E%3C/g%3E%3C/svg%3E")}
+    .photo.p4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='260'%3E%3Crect width='500' height='260' fill='%23061326'/%3E%3Cg fill='%23ffc400'%3E%3Crect x='70' y='95' width='200' height='38' rx='16' transform='rotate(-22 170 114)'/%3E%3Ccircle cx='145' cy='130' r='45'/%3E%3Ccircle cx='285' cy='85' r='36'/%3E%3C/g%3E%3Crect x='315' y='65' width='130' height='95' rx='8' fill='%23123b70'/%3E%3Cg stroke='%23f8fafc' stroke-width='3' opacity='.8'%3E%3Cpath d='M330 130 H360 L375 95 L395 145 L410 115 H440'/%3E%3C/g%3E%3C/svg%3E")}
+    .service-icon{width:70px;height:70px;border-radius:50%;background:#061326;color:#ffc400;border:4px solid white;display:grid;place-items:center;font-size:28px;margin:-35px auto 14px;position:relative;z-index:2}
+    .service h3{text-transform:uppercase;color:#061326;font-size:18px;margin:0 18px 12px}
+    .service p{font-size:14px;line-height:1.55;color:#4b5563;padding:0 22px 28px}
+    .benefits{background:#061326;color:white;border-radius:8px;margin-top:28px;padding:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .benefit{display:flex;gap:14px;align-items:center;border-right:1px solid rgba(255,255,255,.14)}
+    .benefit:last-child{border-right:0}
+    .benefit b{display:block;text-transform:uppercase}
+    .benefit span{font-size:13px;color:#dbeafe}
+    .benefit .bicon{font-size:38px;color:var(--amarillo)}
+    .about{display:grid;grid-template-columns:.9fr 1.4fr;gap:34px;align-items:center}
+    .about h2{text-align:left}
+    .about .line{margin-left:0}
+    .about p{line-height:1.7;color:#374151;margin-bottom:18px}
+    .checks{list-style:none;line-height:2}
+    .checks li:before{content:"✓";color:#061326;background:#ffc400;border-radius:50%;font-weight:bold;padding:2px 5px;margin-right:8px}
+    .wide-image{height:260px;border-radius:10px;background:
+      linear-gradient(120deg,rgba(6,19,38,.05),rgba(255,196,0,.12)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='320'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop stop-color='%230b1f3a'/%3E%3Cstop offset='.7' stop-color='%23123b70'/%3E%3Cstop offset='1' stop-color='%23ffc400'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='320' fill='url(%23g)'/%3E%3Cg stroke='%23fff' opacity='.3' fill='none'%3E%3Cpath d='M40 250 L120 120 L200 250 L280 80 L360 250 L450 150 L540 250 L650 70 L760 250 L850 100'/%3E%3Cpath d='M0 260 H900 M0 210 H900 M0 160 H900'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.9'%3E%3Ccircle cx='700' cy='105' r='55'/%3E%3Crect x='655' y='160' width='130' height='130' rx='30'/%3E%3C/g%3E%3Cpath d='M90 250 V90 M150 250 V55 M210 250 V125 M270 250 V75 M330 250 V115' stroke='%23ffc400' stroke-width='8'/%3E%3C/svg%3E");
+      background-size:cover;background-position:center;box-shadow:0 8px 26px rgba(8,20,40,.16)}
+    .projects{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .project{height:135px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 8px 22px rgba(8,20,40,.13)}
+    .project:nth-child(1){background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect width=%22300%22 height=%22180%22 fill=%22%23e5e7eb%22/%3E%3Cg fill=%22%23fff%22%3E%3Crect x=%2220%22 y=%2220%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22110%22 y=%2220%22 width=%2270%22 height=%22130%22/%3E%3Crect x=%22200%22 y=%2220%22 width=%2270%22 height=%22130%22/%3E%3C/g%3E%3C/svg%3E')}
+    .project:nth-child(2){background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect width=%22300%22 height=%22180%22 fill=%22%23dbeafe%22/%3E%3Cg fill=%22%231e62ad%22%3E%3Ccircle cx=%2290%22 cy=%22105%22 r=%2240%22/%3E%3Ccircle cx=%22180%22 cy=%22105%22 r=%2240%22/%3E%3Crect x=%2250%22 y=%2290%22 width=%22170%22 height=%2238%22 rx=%2212%22/%3E%3C/g%3E%3C/svg%3E')}
+    .project:nth-child(3){background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect width=%22300%22 height=%22180%22 fill=%22%230b1f3a%22/%3E%3Crect x=%2250%22 y=%2230%22 width=%22190%22 height=%22120%22 fill=%22%23e5e7eb%22/%3E%3Cg stroke=%22%23ffc400%22 stroke-width=%224%22%3E%3Cpath d=%22M75 65 H215 M75 95 H215 M75 125 H215%22/%3E%3C/g%3E%3C/svg%3E')}
+    .project:nth-child(4){background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect width=%22300%22 height=%22180%22 fill=%22%23f1f5f9%22/%3E%3Cpath d=%22M0 135 H300%22 stroke=%22%23888888%22 stroke-width=%2218%22/%3E%3Ccircle cx=%22195%22 cy=%2278%22 r=%2248%22 fill=%22%23ffc400%22/%3E%3C/svg%3E')}
+    .project:nth-child(5){background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22180%22%3E%3Crect width=%22300%22 height=%22180%22 fill=%22%23dbeafe%22/%3E%3Cpath d=%22M50 150 L150 30 L250 150 M80 150 L150 65 L220 150%22 stroke=%22%230b1f3a%22 stroke-width=%226%22 fill=%22none%22/%3E%3Crect x=%22110%22 y=%22115%22 width=%2280%22 height=%2245%22 fill=%22%23fff%22/%3E%3C/svg%3E')}
+    .contact-section{max-width:none;background:#061326;color:white;padding:0}
+    .contact-wrap{max-width:1220px;margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;padding:44px 22px;background:
+      linear-gradient(90deg,rgba(6,19,38,.98),rgba(6,19,38,.9)),
+      radial-gradient(circle at 85% 50%,rgba(255,196,0,.35),transparent 25%)}
+    .contact h2{text-align:left;color:white}
+    .contact .line{margin-left:0}
+    .contact p{line-height:2}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,.38);padding:15px;color:white;border-radius:4px}
+    textarea{grid-column:1/3;height:110px}
+    .send{grid-column:1/3;border:0;background:var(--amarillo);font-weight:900;padding:15px;border-radius:4px;cursor:pointer}
+    footer{background:#030b17;color:white;text-align:center;padding:18px;font-size:13px}
+    .float{position:fixed;right:18px;bottom:18px;background:#25d366;color:white;padding:14px 20px;border-radius:999px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:50}
+    @media(max-width:960px){
+      .links{display:none}.services,.benefits,.about,.projects,.contact-wrap{grid-template-columns:1fr}.benefit{border-right:0}.phone{font-size:14px}
+      .hero-inner{padding-top:80px}.services{gap:18px}form{grid-template-columns:1fr}textarea,.send{grid-column:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <div class="logo">⚡</div>
+        <div>
+          <div class="brand-title">PRIME <span>ELECTRIC</span></div>
+          <small>SOLUCIONES ELÉCTRICAS E INTEGRALES</small>
+        </div>
+      </a>
+      <div class="links">
+        <a href="#">INICIO</a><a href="#nosotros">NOSOTROS</a><a href="#servicios">SERVICIOS</a><a href="#proyectos">PROYECTOS</a><a href="#contacto">CONTACTO</a>
+      </div>
+      <a class="phone" href="https://wa.me/56968035181">🟢 +56 9 6803 5181</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Soluciones eléctricas <span>que impulsan tu proyecto</span></h1>
+      <p>Instalaciones eléctricas SEC, mantenimiento, bombas de agua y automatización industrial con calidad, seguridad y eficiencia.</p>
+      <a class="btn" href="#contacto">⚡ Solicitar cotización</a>
+      <a class="btn outline" href="https://wa.me/56968035181">💬 Escribir por WhatsApp</a>
+    </div>
+  </header>
+
+  <section id="servicios">
+    <h2>Nuestros Servicios</h2><div class="line"></div>
+    <div class="services">
+      <article class="service"><div class="photo p1"></div><div class="service-icon">⚡</div><h3>Instalaciones Eléctricas SEC</h3><p>Instalaciones domiciliarias, comerciales e industriales. Tableros, canalizaciones, iluminación, enchufes y más.</p></article>
+      <article class="service"><div class="photo p2"></div><div class="service-icon">🛠️</div><h3>Mantenimiento Eléctrico</h3><p>Servicios preventivos y correctivos de tableros, circuitos, protecciones, motores, iluminación y sistemas eléctricos.</p></article>
+      <article class="service"><div class="photo p3"></div><div class="service-icon">💧</div><h3>Bombas de Agua</h3><p>Instalación, mantención y reparación de bombas de agua, sistemas de presión y tableros de control automático.</p></article>
+      <article class="service"><div class="photo p4"></div><div class="service-icon">⚙️</div><h3>Automatización Industrial</h3><p>Diseño e implementación de sistemas de control, PLC, HMI, variadores de frecuencia y soluciones a medida.</p></article>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit"><div class="bicon">🛡️</div><div><b>Seguridad y calidad</b><span>Trabajo bajo normativa SEC.</span></div></div>
+      <div class="benefit"><div class="bicon">👷</div><div><b>Equipo profesional</b><span>Experiencia técnica en terreno.</span></div></div>
+      <div class="benefit"><div class="bicon">⏱️</div><div><b>Respuesta rápida</b><span>Atención ágil y eficiente.</span></div></div>
+      <div class="benefit"><div class="bicon">🏅</div><div><b>Compromiso</b><span>Resultados duraderos.</span></div></div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="about">
+    <div>
+      <h2>Sobre Nosotros</h2><div class="line"></div>
+      <p>En Prime Electric somos una microempresa enfocada en soluciones eléctricas integrales para hogares, comercios e industrias.</p>
+      <ul class="checks">
+        <li>Experiencia en proyectos industriales y comerciales</li>
+        <li>Cumplimiento de normativa SEC</li>
+        <li>Tecnología y herramientas de última generación</li>
+        <li>Asesoría personalizada en cada proyecto</li>
+      </ul>
+    </div>
+    <div class="wide-image"></div>
+  </section>
+
+  <section id="proyectos">
+    <h2>Proyectos Realizados</h2><div class="line"></div>
+    <div class="projects">
+      <div class="project"></div><div class="project"></div><div class="project"></div><div class="project"></div><div class="project"></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact-section">
+    <div class="contact-wrap">
+      <div class="contact">
+        <h2>¿Tienes un proyecto?</h2><div class="line"></div>
+        <p>Contáctanos y recibe una cotización personalizada sin compromiso.</p>
+        <p>📞 +56 9 6803 5181</p>
+        <p>✉️ cristofervida99@gmail.com</p>
+        <p>📍 Atención en Santiago y alrededores</p>
+      </div>
+      <form action="mailto:cristofervida99@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="tel" name="telefono" placeholder="Teléfono" required>
+        <input type="email" name="correo" placeholder="Correo electrónico">
+        <input type="text" name="servicio" placeholder="Servicio requerido">
+        <textarea name="mensaje" placeholder="Mensaje"></textarea>
+        <button class="send" type="submit">ENVIAR MENSAJE</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>© 2026 Prime Electric. Todos los derechos reservados.</footer>
+  <a class="float" href="https://wa.me/56968035181?text=Hola%20Prime%20Electric,%20quiero%20solicitar%20una%20cotización">WhatsApp +56 9 6803 5181</a>
+</body>
+</html>
